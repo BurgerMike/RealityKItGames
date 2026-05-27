@@ -1,13 +1,13 @@
 import SwiftUI
 
 struct MenuOverlay: View {
-    @Binding var currentMode:           SceneMode
-    @Binding var isMenuOpen:            Bool
-    let onVolver:                       () -> Void
-    @Binding var currentDemoMode:       DemoMode
-    @Binding var currentParticleMode:   ParticleMode
-    let onDemoModeSelected:             ((DemoMode) -> Void)?
-    let onParticleModeSelected:         ((ParticleMode) -> Void)?
+    @Binding var currentMode: SceneMode
+    @Binding var isMenuOpen: Bool
+    let onVolver: () -> Void
+    @Binding var currentDemoMode: DemoMode
+    @Binding var currentParticleMode: ParticleMode
+    let onDemoModeSelected: ((DemoMode) -> Void)?
+    let onParticleModeSelected: ((ParticleMode) -> Void)?
 
     var body: some View {
         ZStack {

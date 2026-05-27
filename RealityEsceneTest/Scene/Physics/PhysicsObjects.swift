@@ -326,7 +326,7 @@ func setupTower(
     var ballMat = PhysicallyBasedMaterial()
     ballMat.baseColor = .init(tint: .white)
     ballMat.roughness = .init(floatLiteral: 0.2)
-    ballMat.metallic  = .init(floatLiteral: 0.8)
+    ballMat.metallic = .init(floatLiteral: 0.8)
 
     let ball = ModelEntity(
         mesh: .generateSphere(radius: 0.45),

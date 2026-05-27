@@ -7,10 +7,10 @@ private let sphereColors: [Color] = [.red, .green, .blue]
 private let axisLabels: [String] = ["X  Left / Right", "Y  Vertical", "Z  Front / Back"]
 
 struct SpatialHUD: View {
-    let spherePositions:  [SIMD3<Float>]
+    let spherePositions: [SIMD3<Float>]
     let listenerPosition: SIMD3<Float>
-    let fps:              Double
-    let cpu:              Double
+    let fps: Double
+    let cpu:  Double
 
     var body: some View {
         ZStack {
@@ -90,7 +90,7 @@ struct CompassView: View {
     let spherePositions:  [SIMD3<Float>]
     let listenerPosition: SIMD3<Float>
 
-    private let size:  CGFloat = 120
+    private let size: CGFloat = 120
     private let scale: CGFloat = 8
 
     var body: some View {

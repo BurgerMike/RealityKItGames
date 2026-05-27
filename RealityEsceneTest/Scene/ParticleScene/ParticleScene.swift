@@ -9,18 +9,18 @@ import RealityKit
 
 struct ParticleScene: View {
     let controller: CameraController
-    @Binding var isMenuOpen:          Bool
+    @Binding var isMenuOpen: Bool
     @Binding var currentParticleMode: ParticleMode
 
-    @State private var cameraAnchor   = AnchorEntity(world: .zero)
-    @State private var cameraEntity   = PerspectiveCamera()
-    @State private var gameLoop       = GameLoop()
+    @State private var cameraAnchor = AnchorEntity(world: .zero)
+    @State private var cameraEntity = PerspectiveCamera()
+    @State private var gameLoop = GameLoop()
     @State private var activeEntities: [Entity] = []
     @State private var sceneContent:  (any RealityViewContentProtocol)? = nil
 
-    @State private var currentFPS:    Double = 0
-    @State private var cpuUsage:      Double = 0
-    @State private var lastTimestamp:  Double = 0
+    @State private var currentFPS: Double = 0
+    @State private var cpuUsage: Double = 0
+    @State private var lastTimestamp: Double = 0
     @State private var cpuFrameCounter: Int   = 0
 
     var body: some View {
@@ -46,7 +46,7 @@ struct ParticleScene: View {
                 gameLoop.onFrame = { timestamp in
                     guard !controller.isPaused else { return }
                     controller.update()
-                    cameraAnchor.position    = controller.position
+                    cameraAnchor.position = controller.position
                     cameraAnchor.orientation = simd_quatf(angle: controller.yaw,   axis: [0, 1, 0])
                     cameraEntity.orientation = simd_quatf(angle: controller.pitch, axis: [1, 0, 0])
 
@@ -88,9 +88,9 @@ struct ParticleScene: View {
         activeEntities = []
 
         switch mode {
-        case .rain:   activeEntities = setupRain(in: content)
-        case .snow:   activeEntities = setupSnow(in: content)
-        case .fire:   activeEntities = setupFire(in: content)
+        case .rain: activeEntities = setupRain(in: content)
+        case .snow: activeEntities = setupSnow(in: content)
+        case .fire: activeEntities = setupFire(in: content)
         case .sparks: activeEntities = setupSparks(in: content)
         }
     }
@@ -116,8 +116,8 @@ struct ParticleScene: View {
 
 struct ParticleHUD: View {
     let mode: ParticleMode
-    let fps:  Double
-    let cpu:  Double
+    let fps: Double
+    let cpu: Double
 
     var body: some View {
         ZStack {

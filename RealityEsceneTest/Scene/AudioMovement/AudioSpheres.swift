@@ -21,17 +21,17 @@ struct AudioSource {
 func createAudioSpheres(in content: any RealityViewContentProtocol) -> [ModelEntity] {
 
     let sources: [AudioSource] = [
-        AudioSource(file: "Guitarra", color: .red,   axis: "X — Left / Right"),
-        AudioSource(file: "Bajo",     color: .green, axis: "Y — Up / Down"),
-        AudioSource(file: "Synth",    color: .blue,  axis: "Z — Front / Back")
+        AudioSource(file: "Guitarra", color: .red, axis: "X — Left / Right"),
+        AudioSource(file: "Bajo", color: .green, axis: "Y — Up / Down"),
+        AudioSource(file: "Synth", color: .blue, axis: "Z — Front / Back")
     ]
 
     // Starting positions — each sphere begins on its own axis
     // so the first second of audio already demonstrates direction
     let positions: [SIMD3<Float>] = [
-        [ 3,  1.5,  -3],   // Red   — frente derecha
-        [ 0,  3.0,  -3],   // Green — frente arriba
-        [-3,  1.5,  -3]    // Blue  — frente izquierda
+        [ 3, 1.5, -3],   // Red   — frente derecha
+        [ 0, 3.0, -3],   // Green — frente arriba
+        [-3, 1.5, -3]    // Blue  — frente izquierda
     ]
 
     var entities: [ModelEntity] = []

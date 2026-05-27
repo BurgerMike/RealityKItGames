@@ -9,29 +9,29 @@ import RealityKit
 
 struct PhysicsScene: View {
     let controller: CameraController
-    @Binding var isMenuOpen:      Bool
+    @Binding var isMenuOpen:  Bool
     @Binding var currentDemoMode: DemoMode
 
-    @State private var cameraAnchor    = AnchorEntity(world: .zero)
-    @State private var cameraEntity    = PerspectiveCamera()
-    @State private var gameLoop        = GameLoop()
+    @State private var cameraAnchor = AnchorEntity(world: .zero)
+    @State private var cameraEntity = PerspectiveCamera()
+    @State private var gameLoop = GameLoop()
     @State private var activeEntities: [Entity] = []
 
-    @State private var basketballAudio:  AudioFileResource? = nil
-    @State private var boxDropAudio:     AudioFileResource? = nil
+    @State private var basketballAudio: AudioFileResource? = nil
+    @State private var boxDropAudio:  AudioFileResource? = nil
     @State private var brokenGlassAudio: AudioFileResource? = nil
 
     @State private var sceneContent: (any RealityViewContentProtocol)? = nil
 
     // Stress test state — cubes array lives here so GameLoop can run LOD on them
-    @State private var stressCubes:     [ModelEntity] = []
-    @State private var stressCubeCount: Int           = 0
-    @State private var lodFrameCounter: Int           = 0
+    @State private var stressCubes: [ModelEntity] = []
+    @State private var stressCubeCount: Int  = 0
+    @State private var lodFrameCounter: Int  = 0
 
-    @State private var currentFPS:      Double = 0
-    @State private var cpuUsage:        Double = 0
-    @State private var lastTimestamp:   Double = 0
-    @State private var cpuFrameCounter: Int    = 0
+    @State private var currentFPS: Double = 0
+    @State private var cpuUsage: Double = 0
+    @State private var lastTimestamp: Double = 0
+    @State private var cpuFrameCounter: Int = 0
 
     var body: some View {
         ZStack {
@@ -122,8 +122,8 @@ struct PhysicsScene: View {
 
     private func loadMode(_ mode: DemoMode, in content: any RealityViewContentProtocol) {
         activeEntities.forEach { $0.removeFromParent() }
-        activeEntities  = []
-        stressCubes     = []
+        activeEntities = []
+        stressCubes  = []
         stressCubeCount = 0
         lodFrameCounter = 0
 
