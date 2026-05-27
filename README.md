@@ -10,7 +10,7 @@ Explores the fundamentals of game development on macOS using RealityKit 4, spati
 
 ## Demo
 
-> 🎬 Video coming soon
+https://www.youtube.com/watch?v=xN10R4W7R6o
 
 ---
 
