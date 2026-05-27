@@ -132,8 +132,8 @@ Tested on MacBook Pro M3 24GB:
 
 ```
 Before impact   →  CPU ~20%,  RAM ~200MB,  FPS 120
-Peak impact     →  CPU ~200%, RAM ~1GB,    FPS 60+
-Post simulation →  CPU ~80%,  RAM ~1.5GB,  FPS 60
+Peak impact     →  CPU ~100%, RAM ~1GB,    FPS 60+
+Post simulation →  CPU ~50%,  RAM ~800MB,  FPS 60+
 ```
 
 **Known behavior:** FPS drops after full cube explosion and does not recover to 120 until scene reload. Root cause: 216 dynamic physics bodies continue simulating even after settling. V2 will implement a `SleepSystem` via `RealityKit.System` that returns settled objects to `.static` mode.
